@@ -49,15 +49,22 @@ async function loadApiKey() {
 
 function showApiSetup() {
   $('api-setup').classList.remove('hidden');
+  $('api-edit').classList.add('hidden');
 }
 
 function hideApiSetup() {
   $('api-setup').classList.add('hidden');
+  $('api-edit').classList.remove('hidden');
   $('persona-config').classList.remove('hidden');
 }
 
 function setupEventListeners() {
   $('btn-save-key').addEventListener('click', saveApiKey);
+  $('btn-edit-key').addEventListener('click', () => {
+    $('api-key').value = '';
+    showApiSetup();
+    $('persona-config').classList.remove('hidden');
+  });
   $('btn-start').addEventListener('click', startWatching);
   $('btn-stop').addEventListener('click', stopWatching);
   $('btn-snapshot').addEventListener('click', takeSnapshot);
