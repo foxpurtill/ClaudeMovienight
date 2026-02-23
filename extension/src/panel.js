@@ -268,33 +268,27 @@ function exportSession() {
 
 async function callClaude(messages, systemPrompt) {
   if (!apiKey) return null;
-  try {
-    const res = await fetch(API_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01'
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: 300,
-        system: systemPrompt,
-        messages
-      })
+  return new Promise((resolve) => {
+    chrome.runtime.sendMessage({
+      type: 'CLAUDE_API_CALL',
+      apiKey,
+      systemPrompt,
+      messages
+    }, response => {
+      if (chrome.runtime.lastError) {
+        console.error('[ClaudeMovienight] Runtime error:', chrome.runtime.lastError);
+        resolve(null);
+        return;
+      }
+      if (response?.error) {
+        console.error('[ClaudeMovienight] API error:', response.error);
+        addSystemMessage('API error: ' + response.error);
+        resolve(null);
+        return;
+      }
+      resolve(response?.text || null);
     });
-    if (!res.ok) {
-      const err = await res.json();
-      console.error('[ClaudeMovienight] API error:', err);
-      if (res.status === 401) addSystemMessage('API key invalid. Please update it.');
-      return null;
-    }
-    const data = await res.json();
-    return data.content?.[0]?.text || null;
-  } catch (e) {
-    console.error('[ClaudeMovienight] Fetch error:', e);
-    return null;
-  }
+  });
 }
 
 function getSystemPrompt() {
