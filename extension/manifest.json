@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ClaudeMovienight",
+  "version": "0.1.0",
+  "description": "Watch video alongside Claude. Timestamped comments, contextual Q&A, exportable annotated transcripts.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "ClaudeMovienight",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  }
+}

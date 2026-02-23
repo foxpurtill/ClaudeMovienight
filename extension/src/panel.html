@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClaudeMovienight</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <div id="header">
+      <div id="logo">🎬 ClaudeMovienight</div>
+      <div id="status-indicator" class="status-idle">Idle</div>
+    </div>
+
+    <!-- Video Info Bar -->
+    <div id="video-info" class="hidden">
+      <div id="video-title">No video detected</div>
+      <div id="video-timestamp">--:--:--</div>
+    </div>
+
+    <!-- Current Frame Preview -->
+    <div id="frame-preview-container" class="hidden">
+      <img id="frame-preview" src="" alt="Current frame" />
+      <div id="frame-timestamp"></div>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <button id="btn-start" class="btn btn-primary">▶ Start Watching</button>
+      <button id="btn-stop" class="btn btn-secondary hidden">■ Stop</button>
+      <button id="btn-snapshot" class="btn btn-accent hidden">📸 Snapshot Now</button>
+      <button id="btn-export" class="btn btn-secondary hidden">💾 Export Session</button>
+    </div>
+
+    <!-- Claude API Key Input (first run) -->
+    <div id="api-setup" class="hidden">
+      <label for="api-key">Anthropic API Key</label>
+      <input type="password" id="api-key" placeholder="sk-ant-..." />
+      <button id="btn-save-key" class="btn btn-primary">Save Key</button>
+      <p class="hint">Your key is stored locally only. Never transmitted except to Anthropic.</p>
+    </div>
+
+    <!-- System Prompt Config -->
+    <div id="persona-config" class="hidden">
+      <label for="persona-select">Claude's watching style</label>
+      <select id="persona-select">
+        <option value="analyst">Analyst — focused, insightful commentary</option>
+        <option value="companion">Companion — warm, conversational, occasional humour</option>
+        <option value="critic">Critic — narrative structure, cinematography, themes</option>
+        <option value="custom">Custom...</option>
+      </select>
+      <textarea id="custom-persona" class="hidden" placeholder="Describe how you want Claude to watch with you..."></textarea>
+    </div>
+
+    <!-- Comment Feed -->
+    <div id="comment-feed">
+      <div id="feed-header">
+        <span>Session Comments</span>
+        <span id="comment-count">0 comments</span>
+      </div>
+      <div id="comments-list">
+        <div class="empty-state">Start watching to see Claude's comments appear here.</div>
+      </div>
+    </div>
+
+    <!-- User Input -->
+    <div id="user-input-area">
+      <textarea id="user-question" placeholder="Ask Claude about what you're watching..." rows="2"></textarea>
+      <button id="btn-ask" class="btn btn-primary">Ask ↵</button>
+    </div>
+  </div>
+
+  <script src="panel.js"></script>
+</body>
+</html>
